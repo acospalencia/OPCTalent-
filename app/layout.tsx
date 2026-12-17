@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -68,7 +69,10 @@ const pageColors = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="es">
-      <body style={pageColors}>{children}</body>
+      <body style={pageColors}>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
